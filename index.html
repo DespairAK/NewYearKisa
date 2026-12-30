@@ -1,160 +1,1243 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#09152d">
-<title>Зимняя сказка для Виктории</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0a1633">
+<title>Снежный терем ✦</title>
 <style>
-  :root { --gold:#ffe7a0; --ice:#dff5ff; }
-  * { box-sizing:border-box; }
-  html,body { margin:0; min-height:100%; }
-  body {
-    min-height:100vh; overflow-x:hidden; color:#f8fbff;
-    font-family: Georgia, "Times New Roman", serif;
+  *{box-sizing:border-box}
+  html,body{min-height:100%}
+  body{
+    margin:0;color:#fff9eb;text-align:center;overflow-x:hidden;
+    font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
     background:
-      radial-gradient(ellipse at 50% 70%, rgba(65,118,173,.25), transparent 55%),
-      linear-gradient(180deg,#071126 0%,#10284a 55%,#1d4261 100%);
+      radial-gradient(ellipse at 50% -8%, #2e6b94 0%, rgba(46,107,148,0) 55%),
+      radial-gradient(ellipse at 85% 12%, #3b4f9a 0%, rgba(59,79,154,0) 42%),
+      linear-gradient(180deg, #071a36 0%, #0c2a4e 34%, #113a5f 62%, #0a2747 84%, #061a35 100%);
+    background-attachment:fixed;
+    display:flex;flex-direction:column;align-items:center;min-height:100svh;
   }
-  .sky-glow {
-    position:fixed; inset:0; pointer-events:none;
-    background:radial-gradient(ellipse at 50% 45%,rgba(154,204,255,.13),transparent 48%);
+  /* северное сияние */
+  body::before{
+    content:"";position:fixed;left:-20%;right:-20%;top:-25%;height:75%;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(ellipse 34% 52% at 22% 42%, rgba(94,234,212,.30), transparent 68%),
+      radial-gradient(ellipse 30% 46% at 46% 22%, rgba(125,211,252,.22), transparent 70%),
+      radial-gradient(ellipse 32% 50% at 72% 46%, rgba(167,139,250,.24), transparent 70%),
+      radial-gradient(ellipse 26% 40% at 90% 28%, rgba(110,231,183,.18), transparent 72%);
+    filter:blur(55px);opacity:.9;mix-blend-mode:screen;
+    animation:aurora 16s ease-in-out infinite alternate;
   }
-  .moon {
-    position:absolute; width:76px;height:76px;border-radius:50%;
-    top:9%;right:14%;background:#fff6d8;
-    box-shadow:0 0 25px 8px rgba(255,244,204,.25),0 0 90px 25px rgba(255,244,204,.12);
+  @keyframes aurora{
+    0%{transform:translate3d(-3%,0,0) scaleY(1)}
+    50%{transform:translate3d(2%,3%,0) scaleY(1.1)}
+    100%{transform:translate3d(4%,-2%,0) scaleY(.95)}
   }
-  .moon:after { content:"";position:absolute;inset:-9px;border-radius:50%;border:1px solid rgba(255,245,210,.25); }
-  #snow { position:fixed;inset:0;pointer-events:none;z-index:5; }
-  .flake { position:absolute;top:-20px;color:#fff;opacity:.85;text-shadow:0 0 8px #fff;animation:fall linear infinite; }
-  @keyframes fall { to { transform:translate3d(var(--drift),110vh,0) rotate(360deg); } }
-  .stars { position:absolute;inset:0;pointer-events:none; }
-  .star { position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;box-shadow:0 0 8px 2px #d8efff;animation:twinkle 2.5s ease-in-out infinite alternate; }
-  @keyframes twinkle { from{opacity:.25;transform:scale(.7)}to{opacity:1;transform:scale(1.7)} }
-  main { position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column;align-items:center;text-align:center;padding:8vh 20px 50px; }
-  .eyebrow { color:#c8e8ff;letter-spacing:.28em;text-transform:uppercase;font:11px/1.5 Arial,sans-serif;opacity:.85; }
-  h1 { margin:12px 0 8px;font-size:clamp(2.7rem,8vw,5.6rem);font-weight:normal;letter-spacing:.03em;color:#fff4d1;text-shadow:0 0 12px #fff,0 0 32px #9bd6ff,0 0 65px #75b9ff;animation:glow 3s ease-in-out infinite alternate; }
-  @keyframes glow { to { text-shadow:0 0 18px #fff,0 0 45px #a5dcff,0 0 85px #7bbdff; } }
-  .subtitle {font-size:clamp(1rem,2.5vw,1.25rem);color:#d8eaff;margin:0 0 20px;font-style:italic;}
-  .castle-wrap {width:min(720px,94vw);height:clamp(170px,30vw,260px);position:relative;margin:0 auto -4px;filter:drop-shadow(0 10px 24px rgba(0,0,0,.2));}
-  .castle {width:100%;height:100%;overflow:visible}
-  .castle-light {animation:window 2.6s ease-in-out infinite alternate}
-  @keyframes window {from{opacity:.55}to{opacity:1;filter:drop-shadow(0 0 7px #ffe9a8)}}
-  .hills {position:absolute;bottom:-1px;left:-15vw;width:130vw;height:115px;background:linear-gradient(#f4fbff,#c9e5f5);border-radius:50% 50% 0 0/50% 50% 0 0;z-index:-1;box-shadow:0 -8px 30px rgba(213,239,255,.12)}
-  .prompt {font:13px Arial,sans-serif;letter-spacing:.08em;color:#d9edff;margin:8px 0 18px}
-  .envelope-button {position:relative;z-index:10;display:block;border:0;background:transparent;color:inherit;cursor:pointer;padding:0;perspective:1000px;outline-offset:12px;touch-action:manipulation;}
-  .envelope {position:relative;pointer-events:none;width:min(330px,78vw);height:205px;filter:drop-shadow(0 18px 24px rgba(0,0,0,.32));transition:transform .35s ease;}
-  .envelope-button:hover .envelope {transform:translateY(-7px) scale(1.025)}
-  .env-back {position:absolute;inset:0;background:linear-gradient(145deg,#eaf7ff,#b9d9ef);border-radius:9px;}
-  .letter-peek {position:absolute;left:8%;width:84%;height:88%;bottom:8%;background:#fffaf0;color:#43546a;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:1.35rem;font-style:italic;transition:transform .8s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 0 1px rgba(110,145,170,.15)}
-  .env-front {position:absolute;inset:0;background:linear-gradient(145deg,#d9effc,#9fc8e3);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);border-radius:9px;}
-  .env-flap {position:absolute;inset:0;background:linear-gradient(145deg,#f6fcff,#c3e1f2);clip-path:polygon(0 0,100% 0,50% 60%);transform-origin:top;transition:transform .8s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 3px 3px rgba(50,90,120,.12));}
-  .seal {position:absolute;left:50%;top:55%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff0bd,#d7a94e 75%);color:#fff;font-size:20px;box-shadow:0 3px 12px #799db4;transition:opacity .3s}
-  .envelope.open .env-flap {transform:rotateX(180deg);z-index:0}
-  .envelope.open .letter-peek {transform:translateY(-105px);transition-delay:.25s}
-  .envelope.open .seal {opacity:0}
-  .letter-panel {display:none;width:min(620px,92vw);margin:18px auto 0;padding:clamp(24px,5vw,42px);background:linear-gradient(145deg,rgba(255,252,242,.97),rgba(224,241,250,.97));color:#34475c;border:1px solid rgba(255,255,255,.8);border-radius:14px;box-shadow:0 18px 60px rgba(0,0,0,.28);text-align:left;animation:appear .8s ease both;}
-  .letter-panel.show {display:block}
-  @keyframes appear {from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
-  .letter-panel h2{text-align:center;color:#426b8d;font-size:1.8rem;font-weight:normal;margin:0 0 20px}
-  .letter-panel p{font-size:1.08rem;line-height:1.75;margin:0 0 14px}
-  .signature{text-align:right;font-style:italic;color:#537b9a;margin-top:22px!important}
-  .tiny-note{font:11px Arial,sans-serif;color:#c5def2;margin-top:28px;opacity:.8}
-  @media(max-width:480px){main{padding-top:7vh}.moon{width:48px;height:48px}.castle-wrap{height:170px}.envelope{height:175px}.letter-peek{font-size:1.1rem}}
-  @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+  canvas#bg{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+  #sound{
+    position:fixed;top:12px;right:12px;z-index:10;width:40px;height:40px;padding:0;border-radius:50%;
+    background:#0d1c3ecc;color:#ffe2aa;border:1px solid #ffdf9955;font:18px/1 system-ui;box-shadow:none;
+    display:grid;place-items:center;backdrop-filter:blur(4px);
+  }
+  #sound[aria-pressed="false"]{color:#7f8db3;text-decoration:line-through}
+  main{position:relative;z-index:1;width:min(100%,600px);padding:44px 16px 9svh}
+  section{animation:appear .8s cubic-bezier(.2,.7,.2,1) both}
+  [hidden]{display:none!important}
+  small{display:block;font:11px/1.4 system-ui;letter-spacing:3px;color:#ffdfa5;text-transform:uppercase}
+  h1{font:normal clamp(32px,7.5vw,48px)/1.12 Georgia,"Times New Roman",serif;margin:18px 0;outline:none;text-wrap:balance}
+  h1 em{color:#ffe2aa;font-size:1.13em;font-style:italic}
+  p{margin:0 0 14px}
+  button{
+    cursor:pointer;color:#112341;font:600 16px system-ui;
+    background:linear-gradient(110deg,#fff4d8,#ffd798);
+    border:0;border-radius:40px;padding:15px 28px;
+    box-shadow:0 4px 30px #ffcf7733;transition:transform .15s,filter .15s,background .2s;
+  }
+  button:hover{filter:brightness(1.08)}
+  button:active{transform:scale(.97)}
+  button:focus-visible,input:focus-visible{outline:2px solid #ffe2aa;outline-offset:3px}
+  .ghost{background:#15294f;color:#ffe2aa;box-shadow:none;border:1px solid #a7c6ef55}
+  .quiet{background:none;box-shadow:none;color:#ffdfa5;padding:10px 14px;font-size:14px;font-weight:500;text-decoration:underline;text-underline-offset:3px}
+  .row{display:flex;gap:8px 14px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:16px}
+  @keyframes appear{from{opacity:0;transform:translateY(16px)}}
+  @keyframes floaty{50%{transform:translateY(-7px)}}
+
+  /* ---------- 1. дверь по имени ---------- */
+  .gate input,.gate button[type=submit]{display:block;width:min(100%,300px);margin:14px auto}
+  .gate input{
+    background:#091730aa;color:#fff;font:20px Georgia,serif;text-align:center;
+    border:1px solid #ffdf99aa;border-radius:40px;padding:14px 18px;
+  }
+  .gate input::placeholder{color:#b9c4e2}
+  #hint{min-height:26px;font-size:15px;color:#ffd9a8;margin:0}
+
+  /* ---------- 2. вход в терем ---------- */
+  .scene{position:relative;width:min(100%,480px);margin:6px auto 4px;filter:drop-shadow(0 18px 30px #020817aa)}
+  .scene svg{display:block;width:100%;height:auto;overflow:visible}
+  .gate-trigger{
+    position:absolute;left:50%;bottom:6.4%;transform:translateX(-50%);
+    width:13%;aspect-ratio:.61;border-radius:45% 45% 5px 5px / 32% 32% 5px 5px;
+    background:transparent;border:0;box-shadow:none;padding:0;cursor:pointer;
+  }
+  .gate-trigger:hover{background:#ffd98a1a}
+  .gate-trigger:focus-visible{outline:2px solid #ffe2aa;outline-offset:4px}
+  .door{transition:transform 1.15s cubic-bezier(.72,0,.2,1)}
+  #gateScene.open .door-l{transform:translateX(-26px)}
+  #gateScene.open .door-r{transform:translateX(26px)}
+  .gate-hint{color:#cfd8f2;font-size:15px;margin-top:2px}
+  .pulse{animation:floaty 2.6s ease-in-out infinite}
+  #gateScene.open .pulse,.open .pulse{animation:none}
+
+  /* ---------- 3. конверт и письмо ---------- */
+  .env-wrap{width:min(100%,370px);margin:8px auto 8px;perspective:1000px}
+  .envelope{
+    position:relative;display:block;width:100%;aspect-ratio:1.55;background:none;padding:0;border:0;
+    border-radius:12px;box-shadow:none;cursor:pointer;transition:transform .8s ease,opacity .6s ease;
+  }
+  .envelope:hover{transform:translateY(-4px)}
+  .env-body{
+    position:absolute;inset:0;border-radius:12px;overflow:hidden;
+    background:linear-gradient(155deg,#f8e9cd 0%,#ecd4a8 55%,#dcc08e 100%);
+    box-shadow:0 18px 50px #020817b0, inset 0 0 0 1px #ffffff70;
+  }
+  .env-body::before,.env-body::after{
+    content:"";position:absolute;bottom:0;width:62%;height:78%;
+  }
+  .env-body::before{left:0;background:#e6cc9d;clip-path:polygon(0 100%,0 0,100% 100%)}
+  .env-body::after{right:0;background:#ecd5ab;clip-path:polygon(100% 100%,100% 0,0 100%)}
+  .flap{
+    position:absolute;left:0;right:0;top:0;height:58%;z-index:3;
+    background:linear-gradient(180deg,#f6e4c1,#dcbf8c);
+    clip-path:polygon(0 0,100% 0,50% 100%);
+    transform-origin:top center;transition:transform .85s cubic-bezier(.6,0,.3,1);
+    box-shadow:0 2px 0 #00000015;
+  }
+  .envelope.open .flap{transform:rotateX(180deg)}
+  .seal{
+    position:absolute;left:50%;top:50%;width:58px;height:58px;transform:translate(-50%,-46%);
+    border-radius:50%;z-index:4;display:grid;place-items:center;font:26px Georgia,serif;color:#fff2cf;
+    background:radial-gradient(circle at 35% 30%,#c7554d,#8c2a2c 65%,#6d1f22);
+    box-shadow:0 4px 14px #0007, inset 0 0 0 2px #ffffff30, inset 0 0 0 5px #7c2326;
+    transition:transform .5s ease,opacity .5s ease;
+  }
+  .envelope.open .seal{transform:translate(-50%,-46%) scale(.4);opacity:0}
+  .env-tip{color:#cfd8f2;font-size:15px;margin-top:2px}
+  .envelope[aria-expanded="true"]{transform:translateY(24px) scale(.92);opacity:0;pointer-events:none}
+
+  #letterCard{
+    color:#2a3550;background:#fff7e8;border:4px double #c79c64;border-radius:12px;
+    padding:26px clamp(16px,5vw,34px);text-align:left;position:relative;
+    font:19px/1.5 Georgia,"Times New Roman",serif;box-shadow:0 15px 55px #07133266;
+  }
+  #letterCard::before{
+    content:"✦";position:absolute;top:-17px;left:50%;transform:translateX(-50%);
+    width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+    background:#8c2a2c;color:#fff2cf;font-size:16px;box-shadow:0 3px 8px #0006;
+  }
+  #letterCard h1{text-align:center;font-size:clamp(24px,5.4vw,30px);margin:4px 0 16px;line-height:1.18;color:#1d2b47}
+  #letterCard p{margin:0 0 13px}
+  #letterCard .sign{text-align:right;font-style:italic;margin-top:16px;color:#5a4024}
+  #letterCard .row{margin-top:18px}
+
+  /* ---------- 4. окна терема ---------- */
+  .windows-scene{position:relative;margin-top:4px}
+  .win{
+    position:absolute;transform:translate(-50%,-50%);
+    width:6.6%;aspect-ratio:.72;padding:0;border-radius:50% 50% 4px 4px / 42% 42% 4px 4px;
+    background:transparent;border:1.5px solid transparent;
+    transition:background .5s,box-shadow .6s,border-color .5s,transform .2s;
+  }
+  .win:hover{border-color:#ffdfa5;background:#ffd98a1a;transform:translate(-50%,-50%) scale(1.12)}
+  .win.lit{
+    background:radial-gradient(circle at 50% 62%,#fff6d6 0%,#ffd074 55%,#f0a63a 100%);
+    border-color:#ffe9b0;box-shadow:0 0 22px 5px #ffc45a80, inset 0 0 8px #fff6d0;
+  }
+  .windows-scene.all-lit .win{animation:winGlow 2.4s ease-in-out infinite alternate}
+  @keyframes winGlow{to{box-shadow:0 0 30px 9px #ffc45a99, inset 0 0 10px #fff6d0}}
+  #winCount{color:#ffdfa5}
+  #winNote{
+    padding:20px;margin-top:8px;min-height:112px;
+    background:#091732cc;border:1px solid #afcfff55;border-radius:18px;
+    font:19px/1.45 Georgia,serif;display:grid;align-items:center;
+  }
+  #winNote.pop{animation:appear .5s both}
+  #winDone{
+    background:#ffe7bb;color:#142744;border-radius:14px;padding:16px;margin-top:14px;
+    font:italic 19px/1.4 Georgia,serif;animation:appear .9s both;
+  }
+  #winDone button{margin-top:10px;border-radius:14px;padding:13px 22px;background:#142744;color:#ffe7bb;box-shadow:none}
+
+  /* ---------- 5. мини-игра «поймай снежинки» ---------- */
+  #game{
+    position:relative;width:100%;max-width:520px;height:300px;margin:8px auto 10px;overflow:hidden;
+    border-radius:18px;cursor:crosshair;
+    background:linear-gradient(180deg,#0c1a3dcc,#12295acc 70%,#1b376dcc);
+    border:1px solid #afcfff44;box-shadow:inset 0 0 50px #00000066, 0 12px 35px #00000055;
+    touch-action:manipulation;
+  }
+  #game::before{
+    content:"";position:absolute;left:0;right:0;bottom:0;height:26px;
+    background:radial-gradient(ellipse at 50% 100%,#eaf2ff 0%,#eaf2ffcc 55%,transparent 56%);
+    background-size:120px 30px;background-repeat:repeat-x;opacity:.7;pointer-events:none;
+  }
+  .flake{
+    position:absolute;top:-40px;left:50%;transform:translate(-50%,-50%);
+    background:none;border:0;box-shadow:none;padding:6px;color:#eaf4ff;
+    text-shadow:0 0 12px #9fd0ff, 0 0 3px #fff;cursor:pointer;line-height:1;
+    transition:opacity .35s, filter .35s;will-change:left,top,transform;
+  }
+  .flake:hover{filter:brightness(1.25) drop-shadow(0 0 8px #cfe8ff)}
+  .flake.caught{animation:poof .4s ease-out both;pointer-events:none}
+  @keyframes poof{40%{filter:brightness(2) drop-shadow(0 0 16px #fff);opacity:1}100%{transform:translate(-50%,-50%) scale(2.4);opacity:0;filter:brightness(2)}}
+  #slots{display:flex;flex-wrap:wrap;gap:6px 10px;justify-content:center;min-height:34px;margin:6px 0 4px;font:italic 20px Georgia,serif}
+  #slots .slot{color:#4a5f8c;border-bottom:1px dashed #4a5f8c55;min-width:26px;padding:0 2px;transition:color .4s,border-color .4s}
+  #slots .slot.filled{color:#ffe2aa;border-color:#ffdfa566;animation:appear .5s both}
+  #gameDone{
+    background:#ffe7bb;color:#142744;border-radius:14px;padding:18px;margin-top:12px;
+    font:italic 21px/1.4 Georgia,serif;animation:appear .8s both;
+  }
+  #gameDone button{margin-top:12px;border-radius:14px;padding:13px 22px;background:#142744;color:#ffe7bb;box-shadow:none}
+
+  /* ---------- 6. финал / подарок ---------- */
+  #giftPage h1{font-size:clamp(30px,7vw,40px);margin:4px 0 14px;color:#ffdfa5}
+  #gallery{display:flex;justify-content:center;align-items:flex-start;flex-wrap:wrap;gap:16px 14px;margin:0 auto 20px;max-width:560px}
+  figure.polaroid{
+    margin:0;background:#fcfafb;color:#2b3244;border-radius:3px;padding:8px 8px 14px;
+    width:min(42vw,214px);box-shadow:0 14px 45px #02081799;transform:rotate(-2deg);
+    transition:transform .3s ease;
+  }
+  figure.polaroid:nth-child(even){transform:rotate(2deg)}
+  figure.polaroid:nth-child(3n){transform:rotate(.8deg)}
+  figure.polaroid:hover{transform:rotate(0) scale(1.04);z-index:2;position:relative}
+  figure.polaroid .zoom{display:block;position:relative;width:100%;padding:0;border-radius:0;box-shadow:none;background:#dfe5f4;cursor:zoom-in}
+  figure.polaroid .zoom img{display:block;width:100%;height:auto;border-radius:2px}
+  figure.polaroid .zoom span{position:absolute;right:8px;top:8px;color:#39425a;background:#ffffffd9;border:1px solid #ccd0da;border-radius:30px;padding:5px 11px;font-size:12px}
+  figure.polaroid figcaption{margin:12px 6px 0;font:italic 16px/1.35 Georgia,serif;text-wrap:balance}
+  #giftFallback{
+    width:min(100%,300px);margin:0 auto 18px;padding:26px 18px 20px;border-radius:8px;
+    background:#fcfafb;color:#2b3244;box-shadow:0 14px 45px #02081799;transform:rotate(-1.4deg);
+    font:italic 19px/1.35 Georgia,serif;
+  }
+  #giftFallback .big{display:block;font:normal 84px/1 Georgia,serif;color:#4a6fb5;margin-bottom:10px;text-shadow:0 0 24px #bcd6ff}
+  #giftText{
+    font:italic 20px/1.5 Georgia,serif;color:#fff3da;max-width:480px;margin:0 auto 12px;
+  }
+  #finalNote{
+    background:#091732c9;border:1px solid #afcfff44;border-radius:16px;padding:15px 18px;
+    font:17px/1.5 Georgia,serif;color:#e3ebff;max-width:480px;margin:0 auto;
+  }
+  dialog{border:0;padding:0;background:transparent;max-width:min(98vw,1000px);max-height:96vh;overflow:auto;border-radius:8px;box-shadow:0 20px 80px #000b}
+  dialog::backdrop{background:#030816e6}
+  dialog img{display:block;width:100%;height:auto}
+  dialog button{position:sticky;bottom:12px;margin:12px auto;display:block}
+
+  @media (max-width:480px){
+    #game{height:260px}
+    #letterCard{font-size:18px}
+    main{padding-top:52px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+  }
 </style>
 </head>
 <body>
-<div class="sky-glow"></div><div class="moon"></div><div class="stars" id="stars"></div><div id="snow" aria-hidden="true"></div>
+<canvas id="bg" aria-hidden="true"></canvas>
+<button id="sound" type="button" aria-label="Звук" aria-pressed="true" title="Звук вкл/выкл">♪</button>
+
 <main>
-  <div class="eyebrow">маленькое зимнее чудо</div>
-  <h1>Для Виктории</h1>
-  <p class="subtitle">Пусть в эту ночь случится немного волшебства…</p>
-
-  <div class="castle-wrap" aria-hidden="true">
-    <svg class="castle" viewBox="0 0 720 270" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="stone" x2="0" y2="1"><stop stop-color="#b9d8ec"/><stop offset="1" stop-color="#668eae"/></linearGradient>
-        <linearGradient id="snowcap" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#d9effb"/></linearGradient>
-      </defs>
-      <!-- distant snowy mountains -->
-      <path d="M0 235L115 125 190 205 300 92 430 220 535 115 720 240Z" fill="#9fc5df" opacity=".38"/>
-      <path d="M75 166l40-41 27 31 16-8 32 57H75zM260 132l40-40 44 49 18-7 38 86H260zM500 155l35-40 40 48 18-8 44 65H500z" fill="#eef9ff" opacity=".9"/>
-      <!-- castle towers -->
-      <g fill="url(#stone)" stroke="#dff1fb" stroke-width="2">
-        <rect x="135" y="130" width="95" height="112" rx="3"/><rect x="250" y="93" width="220" height="149" rx="3"/><rect x="490" y="130" width="95" height="112" rx="3"/>
-        <rect x="105" y="155" width="43" height="87"/><rect x="572" y="155" width="43" height="87"/>
-      </g>
-      <g fill="#eaf7ff" stroke="#fff" stroke-width="2">
-        <path d="M125 132L182 55 239 132Z"/><path d="M238 95L360 12 482 95Z"/><path d="M480 132L537 55 594 132Z"/>
-        <path d="M97 157L126 112 155 157Z"/><path d="M565 157L594 112 623 157Z"/>
-      </g>
-      <g fill="#d6ebf7"><path d="M125 132q57-13 114 0v9q-57-10-114 0zM238 95q122-19 244 0v11q-122-14-244 0zM480 132q57-13 114 0v9q-57-10-114 0z"/></g>
-      <!-- windows -->
-      <g class="castle-light" fill="#ffe6a0" stroke="#fff3cf" stroke-width="2">
-        <path d="M166 168a13 13 0 0 1 26 0v30h-26z"/><path d="M528 168a13 13 0 0 1 26 0v30h-26z"/>
-        <path d="M286 132a12 12 0 0 1 24 0v28h-24z"/><path d="M348 116a12 12 0 0 1 24 0v28h-24z"/><path d="M410 132a12 12 0 0 1 24 0v28h-24z"/>
-      </g>
-      <path d="M330 242v-48a30 30 0 0 1 60 0v48" fill="#294968" stroke="#d8efff" stroke-width="3"/>
-      <path d="M90 242h540" stroke="#f4fbff" stroke-width="8" stroke-linecap="round"/>
-      <g fill="#fff"><circle cx="120" cy="228" r="4"/><circle cx="220" cy="235" r="3"/><circle cx="490" cy="231" r="4"/><circle cx="610" cy="226" r="3"/></g>
-    </svg>
-    <div class="hills"></div>
-  </div>
-
-  <p class="prompt">Нажми на конверт, чтобы открыть послание</p>
-  <button type="button" class="envelope-button" id="openBtn" aria-label="Открыть новогоднее письмо">
-    <div class="envelope" id="envelope">
-      <div class="env-back"></div>
-      <div class="letter-peek">Секретное послание ✨</div>
-      <div class="env-front"></div>
-      <div class="env-flap"></div>
-      <div class="seal">♥</div>
-    </div>
-  </button>
-
-  <section class="letter-panel" id="letter" aria-live="polite">
-    <h2>Дорогая Виктория! ❄️</h2>
-    <p>Пусть эта зимняя сказка принесёт тебе столько счастья, сколько снежинок падает с зимнего неба.</p>
-    <p>Пусть каждый день нового года будет наполнен теплом, искренними улыбками, приятными неожиданностями и исполнением самых заветных желаний.</p>
-    <p>Пусть рядом всегда будут люди, которые ценят тебя, а в сердце живёт настоящее волшебство.</p>
-    <p>Желаю тебе чудес, вдохновения и множества моментов, которые захочется сохранить в памяти.</p>
-    <p class="signature">С Новым годом! ❤️<br><br>С теплом и любовью,<br><strong>Максим</strong></p>
+  <!-- 1. ДВЕРЬ: имя -->
+  <section class="gate" id="gate">
+    <small>Зимняя сказка ✦</small>
+    <h1>Этот терем открывается для <em>одного имени…</em></h1>
+    <form id="nameForm" autocomplete="off" novalidate>
+      <label for="guest" style="font-size:15px;color:#dbe4fa">Введи своё имя, чтобы войти</label>
+      <input id="guest" placeholder="Твоё имя" maxlength="24" autocapitalize="off" spellcheck="false">
+      <button type="submit">Постучать в дверь　✦</button>
+      <p id="hint" role="status" aria-live="polite"></p>
+      <button type="button" class="quiet" id="hintBtn">Не помню имя</button>
+    </form>
   </section>
-  <div class="tiny-note">Сделано с теплом и капелькой зимнего волшебства</div>
+
+  <!-- 2. СНЕЖНЫЙ ТЕРЕМ: нажми на дверь -->
+  <section id="castle" hidden>
+    <small>Добро пожаловать</small>
+    <h1 tabindex="-1">Снежный терем</h1>
+    <p style="color:#dbe4fa">Он долго ждал гостей. Коснись двери — она откроется.</p>
+
+    <div class="scene" id="gateScene">
+      <svg viewBox="0 0 400 260" aria-hidden="true">
+        <defs>
+          <linearGradient id="skyGlow" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fff6d8"/><stop offset="100%" stop-color="#ffb75e"/>
+          </linearGradient>
+          <linearGradient id="roofSnow" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#c8d8f7"/>
+          </linearGradient>
+          <linearGradient id="teremWood" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#8a5a42"/><stop offset="100%" stop-color="#5c382c"/>
+          </linearGradient>
+          <linearGradient id="teremRoof" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#8c4747"/><stop offset="100%" stop-color="#5a2c31"/>
+          </linearGradient>
+          <linearGradient id="winWarm" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fff6d8"/><stop offset="100%" stop-color="#ffc35a"/>
+          </linearGradient>
+          <clipPath id="arch"><path d="M178 242 v-62 a22 22 0 0 1 44 0 v62 z"/></clipPath>
+          <g id="winG">
+            <path d="M-10 15 v-20 a10 10 0 0 1 20 0 v20 z" fill="url(#winWarm)" stroke="#e8c07d" stroke-width="2"/>
+            <path d="M0 -15 v30 M-10 2 h20" stroke="#7a4c30" stroke-width="1.5" fill="none"/>
+            <path d="M-13 16 h26" stroke="#e8c07d" stroke-width="2.6" stroke-linecap="round"/>
+          </g>
+        </defs>
+
+        <!-- звёзды -->
+        <g fill="#fff" opacity=".7">
+          <circle cx="34" cy="32" r="1.2"/><circle cx="72" cy="18" r="1"/><circle cx="122" cy="36" r="1.1"/>
+          <circle cx="286" cy="24" r="1"/><circle cx="372" cy="82" r="1.2"/><circle cx="24" cy="76" r="1"/>
+        </g>
+
+        <!-- боковые ёлки в снегу -->
+        <g>
+          <rect x="28" y="212" width="7" height="22" fill="#3b2a24"/>
+          <polygon points="31,96 6,158 56,158" fill="#0f2b4c"/>
+          <polygon points="31,96 20,126 42,126" fill="#dbe8ff" opacity=".55"/>
+          <polygon points="31,130 2,188 60,188" fill="#0e2746"/>
+          <polygon points="31,130 18,162 44,162" fill="#dbe8ff" opacity=".5"/>
+          <polygon points="31,164 -2,226 64,226" fill="#0c223f"/>
+          <polygon points="31,164 16,198 46,198" fill="#dbe8ff" opacity=".45"/>
+
+          <rect x="365" y="212" width="7" height="22" fill="#3b2a24"/>
+          <polygon points="369,104 344,164 394,164" fill="#0f2b4c"/>
+          <polygon points="369,104 358,134 380,134" fill="#dbe8ff" opacity=".55"/>
+          <polygon points="369,138 340,194 398,194" fill="#0e2746"/>
+          <polygon points="369,138 356,170 382,170" fill="#dbe8ff" opacity=".5"/>
+          <polygon points="369,172 336,228 402,228" fill="#0c223f"/>
+          <polygon points="369,172 354,206 384,206" fill="#dbe8ff" opacity=".45"/>
+        </g>
+
+        <!-- труба и дымок -->
+        <rect x="246" y="72" width="15" height="44" fill="#6b4034"/>
+        <rect x="243" y="67" width="21" height="8" rx="2.5" fill="#f2f7ff"/>
+        <path d="M254 60 q-9 -9 0 -18 q9 -9 0 -18" fill="none" stroke="#dbe8ff" stroke-width="2.4" stroke-linecap="round" opacity=".35"/>
+
+        <!-- боковые прирубы -->
+        <rect x="74" y="162" width="38" height="84" fill="#6b4334"/>
+        <polygon points="93,130 66,164 120,164" fill="url(#teremRoof)"/>
+        <path d="M93 130 L66 164 L74 164 L93 140 L112 164 L120 164 Z" fill="#f1f6ff"/>
+        <rect x="288" y="162" width="38" height="84" fill="#6b4334"/>
+        <polygon points="307,130 280,164 334,164" fill="url(#teremRoof)"/>
+        <path d="M307 130 L280 164 L288 164 L307 140 L326 164 L334 164 Z" fill="#f1f6ff"/>
+
+        <!-- основной сруб -->
+        <rect x="112" y="124" width="176" height="122" fill="url(#teremWood)"/>
+        <g stroke="#3f251f" stroke-width="1" opacity=".35">
+          <line x1="112" y1="140" x2="288" y2="140"/><line x1="112" y1="156" x2="288" y2="156"/>
+          <line x1="112" y1="172" x2="288" y2="172"/><line x1="112" y1="188" x2="288" y2="188"/>
+          <line x1="112" y1="204" x2="288" y2="204"/><line x1="112" y1="220" x2="288" y2="220"/>
+          <line x1="112" y1="236" x2="288" y2="236"/>
+        </g>
+        <rect x="112" y="124" width="7" height="122" fill="#4a2b22"/>
+        <rect x="281" y="124" width="7" height="122" fill="#4a2b22"/>
+
+        <!-- крыша -->
+        <polygon points="200,54 96,128 304,128" fill="url(#teremRoof)"/>
+        <rect x="92" y="125" width="216" height="6" rx="2" fill="#4a2b22"/>
+        <path d="M86 126 L200 40 L314 126 L304 128 L200 54 L96 128 Z" fill="#f4f8ff"/>
+        <g fill="#f4f8ff">
+          <circle cx="104" cy="128" r="4"/><circle cx="128" cy="129" r="3.4"/><circle cx="152" cy="128" r="4"/>
+          <circle cx="176" cy="129" r="3.4"/><circle cx="200" cy="128" r="4"/><circle cx="224" cy="129" r="3.4"/>
+          <circle cx="248" cy="128" r="4"/><circle cx="272" cy="129" r="3.4"/><circle cx="296" cy="128" r="4"/>
+        </g>
+
+        <!-- резной орнамент на фронтоне -->
+        <circle cx="200" cy="100" r="11" fill="#5a2c31" stroke="#e8c07d" stroke-width="2.4"/>
+        <circle cx="200" cy="100" r="4.5" fill="#e8c07d"/>
+        <circle cx="176" cy="112" r="3" fill="#e8c07d" opacity=".8"/>
+        <circle cx="224" cy="112" r="3" fill="#e8c07d" opacity=".8"/>
+
+        <!-- тёплые окна -->
+        <use href="#winG" x="145" y="160"/>
+        <use href="#winG" x="145" y="206"/>
+        <use href="#winG" x="255" y="160"/>
+        <use href="#winG" x="255" y="206"/>
+        <use href="#winG" x="93" y="194"/>
+        <use href="#winG" x="307" y="194"/>
+
+        <!-- дверь: тёплый свет за створками -->
+        <g clip-path="url(#arch)">
+          <rect x="178" y="156" width="44" height="90" fill="url(#skyGlow)"/>
+          <g class="door door-l">
+            <rect x="178" y="156" width="22" height="90" fill="#4a2c24"/>
+            <rect x="183" y="160" width="3.6" height="82" fill="#6a4132"/>
+            <rect x="191" y="160" width="3.6" height="82" fill="#6a4132"/>
+            <path d="M178 190 h22 M178 224 h22" stroke="#2a1713" stroke-width="1.6" opacity=".55"/>
+            <circle cx="196.4" cy="206" r="2.2" fill="#f0cf8c"/>
+          </g>
+          <g class="door door-r">
+            <rect x="200" y="156" width="22" height="90" fill="#3d241e"/>
+            <rect x="205.4" y="160" width="3.6" height="82" fill="#5c392d"/>
+            <rect x="213.4" y="160" width="3.6" height="82" fill="#5c392d"/>
+            <path d="M200 190 h22 M200 224 h22" stroke="#24130f" stroke-width="1.6" opacity=".55"/>
+            <circle cx="203.6" cy="206" r="2.2" fill="#f0cf8c"/>
+          </g>
+        </g>
+        <path d="M176 243 v-64 a24 24 0 0 1 48 0 v64" fill="none" stroke="#e8c07d" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+
+        <!-- снег на земле -->
+        <path d="M0 236 Q 60 226 120 236 T 240 236 T 360 236 T 400 234 L400 260 L0 260 Z" fill="#e9f1ff"/>
+        <path d="M0 246 Q 70 238 150 247 T 290 247 T 400 245 L400 260 L0 260 Z" fill="#c9d8f4" opacity=".8"/>
+      </svg>
+      <button class="gate-trigger pulse" id="gateBtn" type="button" aria-label="Открыть дверь терема"></button>
+    </div>
+    <p class="gate-hint pulse">↑ нажми на дверь ↑</p>
+    <div class="row">
+      <button type="button" class="quiet" id="castleBack">← назад</button>
+    </div>
+  </section>
+
+  <!-- 3. КОНВЕРТ И ПИСЬМО -->
+  <section id="letter" hidden>
+    <small>Письмо</small>
+    <h1 tabindex="-1" id="letterHeading">Кое-что важное</h1>
+
+    <div class="env-wrap" id="envWrap">
+      <button class="envelope" id="envelope" type="button" aria-expanded="false" aria-label="Открыть конверт с письмом">
+        <span class="env-body"></span>
+        <span class="flap"></span>
+        <span class="seal">✦</span>
+      </button>
+      <p class="env-tip pulse" id="envTip">нажми на конверт</p>
+    </div>
+
+    <article id="letterCard" hidden>
+      <h1 id="letterTitle"></h1>
+      <div id="letterBody"></div>
+      <p class="sign" id="letterSign"></p>
+      <div class="row">
+        <button id="toWindows" type="button">Зажечь окна терема　✦</button>
+      </div>
+    </article>
+  </section>
+
+  <!-- 4. ОКНА ТЕРЕМА -->
+  <section id="windows" hidden>
+    <small id="winCount">зажги 0 из 6 окон</small>
+    <h1 tabindex="-1" id="winHeading">Окна терема</h1>
+    <p id="winIntro" style="color:#dbe4fa"></p>
+
+    <div class="scene windows-scene" id="winScene">
+      <svg viewBox="0 0 400 260" aria-hidden="true">
+        <defs>
+          <linearGradient id="winOff" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#16294f"/><stop offset="100%" stop-color="#0b1834"/>
+          </linearGradient>
+          <linearGradient id="nightWood" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#2f4879"/><stop offset="100%" stop-color="#1c3159"/>
+          </linearGradient>
+          <linearGradient id="nightRoof" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#3a568c"/><stop offset="100%" stop-color="#22375f"/>
+          </linearGradient>
+          <g id="winO">
+            <path d="M-10 15 v-20 a10 10 0 0 1 20 0 v20 z" fill="url(#winOff)" stroke="#c9a56b" stroke-width="2"/>
+            <path d="M0 -15 v30 M-10 2 h20" stroke="#c9a56b" stroke-width="1.4" fill="none" opacity=".75"/>
+            <path d="M-13 16 h26" stroke="#c9a56b" stroke-width="2.6" stroke-linecap="round"/>
+          </g>
+        </defs>
+
+        <!-- звёзды -->
+        <g fill="#fff" opacity=".55">
+          <circle cx="130" cy="28" r="1.1"/><circle cx="286" cy="22" r="1"/><circle cx="346" cy="48" r="1.2"/><circle cx="24" cy="92" r="1"/>
+        </g>
+
+        <!-- ёлки по бокам -->
+        <rect x="28" y="212" width="7" height="22" fill="#13253f"/>
+        <polygon points="31,100 6,162 56,162" fill="#1b335c"/>
+        <polygon points="31,134 2,192 60,192" fill="#182e54"/>
+        <polygon points="31,168 -2,228 64,228" fill="#15294c"/>
+        <rect x="365" y="212" width="7" height="22" fill="#13253f"/>
+        <polygon points="369,108 344,168 394,168" fill="#1b335c"/>
+        <polygon points="369,142 340,198 398,198" fill="#182e54"/>
+        <polygon points="369,176 336,230 402,230" fill="#15294c"/>
+
+        <!-- боковые прирубы -->
+        <rect x="74" y="162" width="38" height="84" fill="#243b68"/>
+        <polygon points="93,130 66,164 120,164" fill="url(#nightRoof)"/>
+        <path d="M93 130 L66 164 L74 164 L93 140 L112 164 L120 164 Z" fill="#dbe6ff"/>
+        <rect x="288" y="162" width="38" height="84" fill="#243b68"/>
+        <polygon points="307,130 280,164 334,164" fill="url(#nightRoof)"/>
+        <path d="M307 130 L280 164 L288 164 L307 140 L326 164 L334 164 Z" fill="#dbe6ff"/>
+
+        <!-- основной сруб -->
+        <rect x="112" y="124" width="176" height="122" fill="url(#nightWood)"/>
+        <g stroke="#0c1b3a" stroke-width="1" opacity=".45">
+          <line x1="112" y1="140" x2="288" y2="140"/><line x1="112" y1="156" x2="288" y2="156"/>
+          <line x1="112" y1="172" x2="288" y2="172"/><line x1="112" y1="188" x2="288" y2="188"/>
+          <line x1="112" y1="204" x2="288" y2="204"/><line x1="112" y1="220" x2="288" y2="220"/>
+          <line x1="112" y1="236" x2="288" y2="236"/>
+        </g>
+        <rect x="112" y="124" width="7" height="122" fill="#16264a"/>
+        <rect x="281" y="124" width="7" height="122" fill="#16264a"/>
+
+        <!-- крыша -->
+        <polygon points="200,54 96,128 304,128" fill="url(#nightRoof)"/>
+        <rect x="92" y="125" width="216" height="6" rx="2" fill="#16264a"/>
+        <path d="M86 126 L200 40 L314 126 L304 128 L200 54 L96 128 Z" fill="#e3edff"/>
+        <g fill="#e3edff">
+          <circle cx="104" cy="128" r="4"/><circle cx="128" cy="129" r="3.4"/><circle cx="152" cy="128" r="4"/>
+          <circle cx="176" cy="129" r="3.4"/><circle cx="200" cy="128" r="4"/><circle cx="224" cy="129" r="3.4"/>
+          <circle cx="248" cy="128" r="4"/><circle cx="272" cy="129" r="3.4"/><circle cx="296" cy="128" r="4"/>
+        </g>
+
+        <!-- орнамент на фронтоне -->
+        <circle cx="200" cy="100" r="11" fill="#1c3159" stroke="#c9a56b" stroke-width="2.4"/>
+        <circle cx="200" cy="100" r="4.5" fill="#c9a56b"/>
+        <circle cx="176" cy="112" r="3" fill="#c9a56b" opacity=".7"/>
+        <circle cx="224" cy="112" r="3" fill="#c9a56b" opacity=".7"/>
+
+        <!-- дверь -->
+        <path d="M178 242 v-62 a22 22 0 0 1 44 0 v62 z" fill="#0b1732" stroke="#c9a56b" stroke-width="2" opacity=".95"/>
+        <circle cx="212" cy="208" r="2" fill="#c9a56b"/>
+
+        <!-- окна (подсветку включают кнопки поверх) -->
+        <use href="#winO" x="93" y="194"/>
+        <use href="#winO" x="145" y="160"/>
+        <use href="#winO" x="145" y="206"/>
+        <use href="#winO" x="255" y="160"/>
+        <use href="#winO" x="255" y="206"/>
+        <use href="#winO" x="307" y="194"/>
+
+        <!-- гирлянда -->
+        <path id="garland" d="M98 132 Q 200 166 302 132" fill="none" stroke="#3d548a" stroke-width="1.8" stroke-dasharray="2 7" stroke-linecap="round" style="transition:stroke .8s"/>
+        <!-- снег -->
+        <path d="M0 236 Q 60 226 120 236 T 240 236 T 360 236 T 400 234 L400 260 L0 260 Z" fill="#e9f1ff"/>
+        <path d="M0 246 Q 70 238 150 247 T 290 247 T 400 245 L400 260 L0 260 Z" fill="#c9d8f4" opacity=".8"/>
+      </svg>
+      <!-- 6 окон (координаты совпадают с окнами на тереме) -->
+      <button class="win" type="button" style="left:23.25%;top:74.6%" aria-label="Окно 1"></button>
+      <button class="win" type="button" style="left:36.25%;top:61.5%" aria-label="Окно 2"></button>
+      <button class="win" type="button" style="left:36.25%;top:79.2%" aria-label="Окно 3"></button>
+      <button class="win" type="button" style="left:63.75%;top:61.5%" aria-label="Окно 4"></button>
+      <button class="win" type="button" style="left:63.75%;top:79.2%" aria-label="Окно 5"></button>
+      <button class="win" type="button" style="left:76.75%;top:74.6%" aria-label="Окно 6"></button>
+    </div>
+
+    <div id="winNote" role="status" aria-live="polite">Нажми на любое окно — в нём спрятано пожелание для тебя.</div>
+    <div id="winDone" hidden>
+      <span id="winDoneText"></span><br>
+      <button id="toCatch" type="button">Собрать снежинки　❄</button>
+    </div>
+    <div class="row">
+      <button type="button" class="ghost" id="winReset">Погасить окна</button>
+      <button type="button" class="quiet" id="winBack">← к письму</button>
+    </div>
+  </section>
+
+  <!-- 5. МИНИ-ИГРА: ПОЙМАЙ СНЕЖИНКИ -->
+  <section id="catch" hidden>
+    <small id="catchCount">поймано 0 из 9</small>
+    <h1 tabindex="-1" id="catchHeading">Снежинки-пожелания</h1>
+    <p id="catchIntro" style="color:#dbe4fa"></p>
+    <div id="slots" aria-live="polite"></div>
+    <div id="game" role="group" aria-label="Поле с падающими снежинками"></div>
+    <div id="gameDone" hidden>
+      <span id="gamePhrase"></span><br>
+      <button id="toGift" type="button">Забрать подарок　🎁</button>
+    </div>
+    <div class="row">
+      <button type="button" class="quiet" id="skipCatch">Пропустить игру →</button>
+      <button type="button" class="quiet" id="catchBack">← к окнам</button>
+    </div>
+  </section>
+
+  <!-- 6. ПОДАРОК / ФИНАЛ -->
+  <section id="giftPage" hidden>
+    <small>С Новым годом ✦</small>
+    <h1 tabindex="-1" id="giftHeading">С Новым годом!</h1>
+
+    <div id="gallery" hidden></div>
+    <div id="giftFallback">
+      <span class="big">❄</span>
+      <span id="giftFallbackText"></span>
+    </div>
+
+    <p id="giftText"></p>
+    <p id="finalNote"></p>
+
+    <div class="row">
+      <button id="salute" type="button">Запустить салют　✨</button>
+    </div>
+    <div class="row">
+      <button type="button" class="ghost" id="giftBack">← к окнам</button>
+      <button type="button" class="quiet" id="restart">Пройти заново</button>
+    </div>
+  </section>
 </main>
+
+<dialog id="viewer" aria-label="Увеличенное фото">
+  <img id="viewerImg" alt="">
+  <button type="button" id="closeViewer">Закрыть ✕</button>
+</dialog>
+
 <script>
-  // Небольшие звёзды на небе
-  const stars = document.getElementById('stars');
-  for (let i=0;i<75;i++) {
-    const s=document.createElement('i'); s.className='star';
-    s.style.left=Math.random()*100+'%'; s.style.top=Math.random()*72+'%';
-    s.style.animationDelay=(Math.random()*3)+'s'; s.style.animationDuration=(1.5+Math.random()*3)+'s';
-    stars.appendChild(s);
-  }
-  // Падающий снег
-  const snow=document.getElementById('snow');
-  for (let i=0;i<95;i++) {
-    const f=document.createElement('span'); f.className='flake'; f.textContent=Math.random()>.65?'✦':'•';
-    f.style.left=Math.random()*100+'%'; f.style.fontSize=(5+Math.random()*10)+'px';
-    f.style.animationDuration=(7+Math.random()*13)+'s'; f.style.animationDelay=(-Math.random()*20)+'s';
-    f.style.setProperty('--drift',(Math.random()*100-50)+'px'); snow.appendChild(f);
-  }
-  const button=document.getElementById('openBtn');
-  const env=document.getElementById('envelope');
-  const letter=document.getElementById('letter');
-  button.addEventListener('click', function () {
-    const isOpen = !letter.classList.contains('show');
-    env.classList.toggle('open', isOpen);
-    letter.classList.toggle('show', isOpen);
-    button.setAttribute('aria-label', isOpen ? 'Закрыть новогоднее письмо' : 'Открыть новогоднее письмо');
-    if (isOpen) {
-      window.setTimeout(function () {
-        letter.scrollIntoView({behavior:'smooth', block:'nearest'});
-      }, 250);
+/* ============================================================
+   НАСТРОЙКИ — меняй только этот блок
+   ============================================================ */
+const CONFIG = {
+  // Кому открытка: Виктория, Вика или Киса (регистр и ё/е не важны).
+  name: 'Виктория',
+  nameAlt: ['Вика', 'Киса', 'Викуля', 'Викуся', 'Vika', 'Victoria'],
+
+  // ---- ТЕКСТЫ ЭКРАНОВ ----
+  gateTitle: 'Этот терем открывается для <em>одного имени…</em>',
+  gateLabel: 'Введи своё имя, чтобы войти',
+  gateBtn: 'Постучать в дверь　✦',
+  gateWrong: 'Это не то имя. Попробуй ещё раз 🙂',
+  gateTip: 'Подсказка: её зовут Виктория, а близкие зовут её Вика или Киса ✨',
+
+  // ---- ПИСЬМО ----
+  letterHeading: 'Кое-что важное',
+  letterTitle: 'Письмо, которое я наконец решился отправить',
+  letter: [
+    'Привет, Киса. Мы давно не разговаривали, и я не знаю, как у тебя дела. Но эта открытка — не повод для неловкости, а просто желание сказать тебе то, что я давно ношу в себе.',
+    'Я безумно сильно тебя люблю. Каждая наша новая встреча проходила для меня как в первый раз, а рядом с тобой я по-настоящему чувствовал себя счастливым. Ты для меня как лекарство — с тобой становится легче и теплее.',
+    'За что я тебя ценю? За твоё прекрасное, милое общение и за твоё отношение ко мне — особенно когда ты не вредничаешь, а бываешь самой нежной и настоящей. За твои прекрасные карие глаза, за милую улыбку и за длинные прекрасные волосы — особенно когда они распущены.',
+    'Я бы никогда не поверил, что смогу влюбиться снова — как в первый раз. Но ты именно та девушка, которая мне это показала и доказала. Вот поэтому я так сильно тебя люблю.',
+    'В новом году я хочу пожелать тебе самого главного: крепкого здоровья, чтобы ты хорошо училась и успешно закончила учёбу, чтобы все твои заветные мечты и желания сбылись как можно скорее и чтобы всё у тебя было хорошо. И ещё — поменьше глупостей, ты ведь у меня умница :)',
+    'И ещё, самое сокровенное: я очень хочу вернуть то, что было между нами — наше общение, наши встречи, эти чувства. Я не тороплю и ничего не требую — просто пусть эта мысль побудет с тобой.',
+    'С Новым годом, Киса. Будь счастлива — и знай, что ты самое тёплое, что со мной случалось. И если однажды ты захочешь начать всё заново — я здесь.'
+  ],
+  letterSign: 'С теплом и любовью,<br>Максим',
+
+  // ---- ОКНА ТЕРЕМА (6 мыслей-пожеланий) ----
+  winHeading: 'Окна терема',
+  winIntro: 'В каждом окне — то, что я хочу пожелать тебе в новом году. Коснись окна, чтобы зажечь свет.',
+  winNoteStart: 'Нажми на любое окно — в нём спрятано пожелание для тебя.',
+  thoughts: [
+    'Крепкого здоровья — самого главного. Пусть ты всегда будешь полна сил, а болеть будут только пустяки.',
+    'Хорошей учёбы и лёгкой дороги к диплому: пусть учёба даётся без лишних нервов, а закончишь ты её с гордостью.',
+    'Пусть все твои заветные мечты и желания сбываются как можно скорее — одно за другим.',
+    'Поменьше глупостей и побольше поводов для гордости за себя. Ты ведь у меня умница :)',
+    'Пусть рядом будут люди, с которыми легко и спокойно, а твоя милая улыбка сияет каждый день.',
+    'И самое главное — пусть у тебя всё будет хорошо. А я очень хочу, чтобы однажды у нас всё началось заново ✦'
+  ],
+  winDone: 'Весь терем светится. Пусть и твой год будет таким же тёплым и светлым, Киса ✦',
+
+  // ---- МИНИ-ИГРА ----
+  catchHeading: 'Снежинки-пожелания',
+  catchIntro: 'Снежинки разлетелись вокруг терема. Поймай их все — и они сложат главное пожелание для тебя.',
+  phrase: 'С Новым годом, Киса! Будь счастлива и любима ✦',   // 9 слов = 9 снежинок
+  skipCatch: 'Пропустить игру →',
+
+  // ---- ФИНАЛ ----
+  giftHeading: 'С Новым годом, Киса!',
+  giftText: 'Пусть этот год принесёт тебе всё, о чём ты мечтаешь, — даже то, о чём не рассказываешь вслух. И пусть всё задуманное сбудется как можно скорее ✦',
+  finalNote: 'И если однажды захочется просто поболтать — напиши. Без условий, обид и ожиданий. Я всегда рад тебя слышать. А может, с нового года у нас получится начать с чистого листа ✦',
+  // Фото в финале: файлы лежат рядом с index.html. Если файлов нет — покажется снежинка.
+  photos: [
+    { src: 'photo_2026-12-09_19-01-13.jpg', caption: 'Твои длинные волосы, твой тёплый свет, твоя улыбка ✦' },
+    { src: 'photo_2026-12-27_10-23-15.jpg', caption: 'Самая красивая. Самая любимая. Моя Киса ✦' }
+  ],
+  giftFallbackText: 'Самый лучший подарок — это ты сама. А это просто снежинка на память ✦'
+};
+
+/* ============================================================
+   ДАЛЬШЕ — КОД ОТКРЫТКИ (можно не трогать)
+   ============================================================ */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const norm = s => s.trim().toLowerCase().replace(/ё/g, 'е');
+const accepted = [CONFIG.name, ...(CONFIG.nameAlt || [])].map(norm).filter(Boolean);
+const needName = accepted.length > 0;
+
+/* ---------- звук: музыкальная шкатулка (Web Audio) ---------- */
+let ac = null, soundOn = true;
+function ensureAudio() {
+  if (!soundOn) return null;
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    if (!ac) ac = new AC();
+    if (ac.state === 'suspended') ac.resume();
+    return ac;
+  } catch (e) { return null; }
+}
+/* Разблокируем звук на первом же клике/касании/клавише — тогда работают ВСЕ звуки, а не только салют.
+   Тихий пустой буфер внутри жеста «прогревает» звук и на iPhone/iPad (iOS любит молчать до первого start). */
+function warmAudio() {
+  const a = ensureAudio(); if (!a) return;
+  try {
+    if (a.state === 'suspended') a.resume();
+    if (!a.__warmed) {
+      a.__warmed = true;
+      const b = a.createBuffer(1, 1, 22050), s = a.createBufferSource();
+      s.buffer = b; s.connect(a.destination); s.start(0);
     }
+  } catch (e) {}
+}
+addEventListener('pointerdown', warmAudio, true);
+addEventListener('touchstart', warmAudio, { capture: true, passive: true });
+addEventListener('keydown', warmAudio, true);
+
+function note(freq, delay = 0, dur = .7, vol = .16, type = 'sine') {
+  if (!soundOn) return;
+  const a = ensureAudio(); if (!a) return;
+  try {
+    const t = a.currentTime + Math.max(0, delay) + .012;
+    const o = a.createOscillator(), g = a.createGain();
+    o.type = type; o.frequency.setValueAtTime(freq, t);
+    g.gain.setValueAtTime(.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + .015);
+    g.gain.exponentialRampToValueAtTime(vol * .35, t + Math.min(.2, dur * .45));
+    g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    o.connect(g).connect(a.destination);
+    o.start(t); o.stop(t + dur + .06);
+  } catch (e) {}
+}
+/* «Колокольчик»: основной тон + тихие обертоны октавой и квинтой выше — звонче и слышнее, чем чистый синус */
+function chimeAt(freq = 660, delay = 0, dur = .6, vol = .14, type = 'sine') {
+  note(freq, delay, dur, vol, type);
+  note(freq * 2, delay, dur * .7, vol * .30, 'sine');
+  note(freq * 3, delay, dur * .45, vol * .10, 'sine');
+}
+function chime(freq = 660, dur = .6, vol = .14, type = 'sine') { chimeAt(freq, 0, dur, vol, type); }
+function arp(list, step = .1, dur = .75, vol = .13, type = 'sine') {
+  list.forEach((f, i) => chimeAt(f, i * step, dur, vol, type));
+}
+$('#sound').onclick = e => {
+  soundOn = !soundOn;
+  const b = e.currentTarget;
+  b.setAttribute('aria-pressed', String(soundOn));
+  b.setAttribute('aria-label', soundOn ? 'Звук включён' : 'Звук выключен');
+  if (soundOn) { ensureAudio(); chime(880, .55, .16); chimeAt(1318.5, .09, .55, .1); }
+};
+
+/* ---------- фон: зимнее небо, сияние, снегопад, снежинки, ёлки в снегу, салют ---------- */
+(function bg() {
+  const canvas = $('#bg'), ctx = canvas.getContext('2d');
+  const rnd = Math.random;
+  let w = 0, h = 0, dpr = 1;
+
+  const stars = Array.from({ length: 170 }, () => ({
+    x: rnd(), y: rnd(), r: .5 + rnd() * 1.4, ph: rnd() * 6.28, warm: rnd() > .82, big: rnd() > .96
+  }));
+  // мелкий снег
+  const snow = Array.from({ length: 130 }, () => ({
+    x: rnd(), y: rnd(), r: .7 + rnd() * 2.2, vy: .035 + rnd() * .07,
+    sw: .004 + rnd() * .012, ph: rnd() * 6.28, a: .35 + rnd() * .45
+  }));
+  // крупные снежинки; первые 5 — большие полупрозрачные «боке» на переднем плане
+  const GLYPHS = ['❄', '❅', '❆', '✻'];
+  const flakes = Array.from({ length: 20 }, (_, i) => {
+    const bokeh = i < 5;
+    return {
+      bokeh,
+      x: rnd(), y: rnd(),
+      size: bokeh ? 46 + rnd() * 38 : 11 + rnd() * 20,
+      vy: bokeh ? .012 + rnd() * .014 : .028 + rnd() * .04,
+      sw: .012 + rnd() * .022, ph: rnd() * 6.28,
+      rot: rnd() * 6.28, vr: (rnd() - .5) * .0011,
+      a: bokeh ? .07 + rnd() * .06 : .24 + rnd() * .3,
+      glyph: GLYPHS[Math.floor(rnd() * GLYPHS.length)]
+    };
   });
+  const parts = [];
+  const COLORS = ['#ffd479', '#ff9e7a', '#9fd0ff', '#ffe9b0', '#f7a8c8', '#b6f0d0'];
+  let shoot = null, nextShoot = 3500;
+
+  function resize() {
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    w = innerWidth; h = innerHeight;
+    canvas.width = w * dpr; canvas.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  addEventListener('resize', resize);
+  resize();
+
+  function boom(x, y) {
+    if (reduced) return;
+    const color = COLORS[Math.floor(rnd() * COLORS.length)];
+    const n = 46 + Math.floor(rnd() * 26);
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2 + rnd() * .2, sp = 1.4 + rnd() * 4.4;
+      parts.push({
+        x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1,
+        decay: .008 + rnd() * .012, color: rnd() > .28 ? color : '#ffffff', size: 1.4 + rnd() * 1.8
+      });
+    }
+  }
+  window.__boom = (count = 1) => {
+    for (let i = 0; i < count; i++) {
+      setTimeout(() => {
+        if (!reduced) boom(w * (.16 + rnd() * .68), h * (.1 + rnd() * .4));
+        const f = 600 + rnd() * 420;
+        chimeAt(f, 0, .5, .085, 'triangle');
+        chimeAt(f * 1.5, .07, .45, .055, 'sine');
+        note(105, 0, .3, .11, 'sine');
+      }, i * 260);
+    }
+  };
+  window.__shot = () => {
+    if (reduced) return;
+    shoot = { t: performance.now(), dur: 1000, x0: .3 + rnd() * .75, x1: 1.3, y0: rnd() * .3, y1: .42 };
+  };
+
+  // хвойное дерево в снегу (силуэт)
+  function fir(cx, baseY, hgt, tint, snowA) {
+    ctx.fillStyle = '#04132a';
+    ctx.fillRect(cx - hgt * .035, baseY - hgt * .18, hgt * .07, hgt * .2);
+    for (let i = 0; i < 4; i++) {
+      const y0 = baseY - hgt * (.1 + i * .2);
+      const tierH = hgt * .34;
+      const hw = hgt * .3 * (1 - i * .18);
+      ctx.fillStyle = tint;
+      ctx.beginPath();
+      ctx.moveTo(cx, y0 - tierH);
+      ctx.lineTo(cx - hw, y0);
+      ctx.lineTo(cx + hw, y0);
+      ctx.closePath(); ctx.fill();
+      if (snowA > 0) {
+        ctx.fillStyle = `rgba(214,233,255,${snowA})`;
+        ctx.beginPath();
+        ctx.moveTo(cx, y0 - tierH);
+        ctx.lineTo(cx - hw * .62, y0 - tierH * .28);
+        ctx.quadraticCurveTo(cx - hw * .25, y0 - tierH * .08, cx, y0 - tierH * .26);
+        ctx.quadraticCurveTo(cx + hw * .25, y0 - tierH * .08, cx + hw * .62, y0 - tierH * .28);
+        ctx.closePath(); ctx.fill();
+      }
+    }
+  }
+
+  // сугробы и ёлки у нижнего края экрана
+  function winterGround() {
+    const H = h;
+    // дальний сугроб
+    ctx.fillStyle = '#0b2748';
+    ctx.beginPath();
+    ctx.moveTo(0, H);
+    ctx.lineTo(0, H - H * .13);
+    ctx.bezierCurveTo(w * .2, H - H * .2, w * .36, H - H * .09, w * .54, H - H * .15);
+    ctx.bezierCurveTo(w * .72, H - H * .2, w * .86, H - H * .1, w, H - H * .16);
+    ctx.lineTo(w, H); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = 'rgba(186,220,255,.25)'; ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(0, H - H * .13);
+    ctx.bezierCurveTo(w * .2, H - H * .2, w * .36, H - H * .09, w * .54, H - H * .15);
+    ctx.bezierCurveTo(w * .72, H - H * .2, w * .86, H - H * .1, w, H - H * .16);
+    ctx.stroke();
+
+    // ёлки: по краям; на широком экране — ещё пара дальше от центра
+    const th = Math.min(H * .27, w * .34, 190);
+    const base = H * .955;
+    fir(w * .055, base, th * 1.0, '#061d3b', .42);
+    fir(w * .135, base + 6, th * .68, '#082344', .36);
+    fir(w * .945, base, th * .92, '#061d3b', .42);
+    fir(w * .865, base + 8, th * .58, '#082344', .32);
+    if (w > 900) {
+      fir(w * .24, base + 10, th * .5, '#08213f', .28);
+      fir(w * .76, base + 10, th * .54, '#08213f', .28);
+    }
+
+    // ближний сугроб (закрывает основания ёлок)
+    ctx.fillStyle = '#071c38';
+    ctx.beginPath();
+    ctx.moveTo(0, H);
+    ctx.lineTo(0, H - H * .075);
+    ctx.bezierCurveTo(w * .26, H - H * .125, w * .5, H - H * .05, w * .74, H - H * .085);
+    ctx.bezierCurveTo(w * .88, H - H * .105, w * .96, H - H * .07, w, H - H * .095);
+    ctx.lineTo(w, H); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = 'rgba(200,228,255,.32)'; ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    ctx.moveTo(0, H - H * .075);
+    ctx.bezierCurveTo(w * .26, H - H * .125, w * .5, H - H * .05, w * .74, H - H * .085);
+    ctx.bezierCurveTo(w * .88, H - H * .105, w * .96, H - H * .07, w, H - H * .095);
+    ctx.stroke();
+  }
+
+  let last = 0;
+  function frame(t) {
+    const dt = Math.min(50, t - (last || t)); last = t;
+    ctx.clearRect(0, 0, w, h);
+
+    // луна с мягким свечением — выглядывает из-за правого края, под кнопкой звука
+    const mr = Math.max(16, Math.min(40, Math.min(w, h) * .036));
+    const mx = w - mr * .15, my = 72 + mr * .7;
+    const mg = ctx.createRadialGradient(mx, my, 0, mx, my, mr * 6);
+    mg.addColorStop(0, 'rgba(255,244,214,.22)');
+    mg.addColorStop(.4, 'rgba(255,230,180,.08)');
+    mg.addColorStop(1, 'rgba(255,230,180,0)');
+    ctx.fillStyle = mg;
+    ctx.beginPath(); ctx.arc(mx, my, mr * 6, 0, 7); ctx.fill();
+    ctx.fillStyle = 'rgba(255,247,228,.86)';
+    ctx.beginPath(); ctx.arc(mx, my, mr, 0, 7); ctx.fill();
+    ctx.fillStyle = 'rgba(226,206,166,.20)';
+    ctx.beginPath(); ctx.arc(mx - mr * .35, my - mr * .2, mr * .22, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.arc(mx - mr * .15, my + mr * .35, mr * .16, 0, 7); ctx.fill();
+
+    // звёзды
+    for (const s of stars) {
+      const a = .45 + .45 * Math.sin(t * .001 + s.ph);
+      ctx.globalAlpha = a; ctx.fillStyle = s.warm ? '#ffe2ab' : '#fff';
+      const x = s.x * w, y = s.y * h * .74;
+      ctx.beginPath(); ctx.arc(x, y, s.r, 0, 7); ctx.fill();
+      if (s.big) { ctx.fillRect(x - 5, y - .4, 10, .8); ctx.fillRect(x - .4, y - 5, .8, 10); }
+    }
+    ctx.globalAlpha = 1;
+
+    // падающая звезда
+    if (!reduced) {
+      if (shoot) {
+        const p = (t - shoot.t) / shoot.dur;
+        if (p >= 1) { shoot = null; nextShoot = 5000 + rnd() * 6000; }
+        else {
+          const x = w * (shoot.x0 + shoot.x1 * p), y = h * (shoot.y0 + shoot.y1 * p);
+          const g = ctx.createLinearGradient(x, y, x - 160, y - 70);
+          g.addColorStop(0, 'rgba(255,242,189,.95)'); g.addColorStop(1, 'rgba(255,242,189,0)');
+          ctx.strokeStyle = g; ctx.lineWidth = 2.2; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - 160, y - 70); ctx.stroke();
+        }
+      } else if ((nextShoot -= dt) <= 0) window.__shot();
+    }
+
+    // сугробы и ёлки
+    winterGround();
+
+    // крупные снежинки (при «уменьшенном движении» просто стоят на месте)
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    for (const f of flakes) {
+      if (!reduced) {
+        f.y += f.vy * dt / 1000;
+        f.x += (Math.sin(t * .0004 + f.ph) * f.sw + .0012) * dt / 1000;
+        f.rot += f.vr * dt;
+        if (f.y > 1.06) { f.y = -.08; f.x = rnd(); }
+        if (f.x > 1.06) f.x = -.06; else if (f.x < -.06) f.x = 1.06;
+      }
+      ctx.save();
+      ctx.translate(f.x * w, f.y * h);
+      ctx.rotate(f.rot);
+      ctx.globalAlpha = f.a;
+      ctx.fillStyle = '#eaf5ff';
+      ctx.shadowColor = 'rgba(150,205,255,.9)';
+      ctx.shadowBlur = f.bokeh ? 16 : 5;
+      ctx.font = `${f.size}px "Segoe UI Symbol","Apple Symbols","Noto Sans Symbols2",sans-serif`;
+      ctx.fillText(f.glyph, 0, 0);
+      ctx.restore();
+    }
+    ctx.globalAlpha = 1;
+
+    // мелкий снег
+    ctx.fillStyle = 'rgba(255,255,255,.92)';
+    for (const f of snow) {
+      if (!reduced) {
+        f.y += f.vy * dt / 1000;
+        f.x += (Math.sin(t * .0005 + f.ph) * f.sw + .002) * dt / 1000;
+        if (f.y > 1.03) { f.y = -.03; f.x = rnd(); }
+        if (f.x > 1.03) f.x -= 1.06; else if (f.x < -.03) f.x += 1.06;
+      }
+      ctx.globalAlpha = f.a * (.65 + .35 * Math.sin(t * .0012 + f.ph));
+      ctx.beginPath(); ctx.arc(f.x * w, f.y * h, f.r, 0, 7); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+
+    // салют
+    for (let i = parts.length - 1; i >= 0; i--) {
+      const p = parts[i];
+      p.x += p.vx * dt / 16; p.y += p.vy * dt / 16;
+      p.vy += .035 * dt / 16; p.vx *= .992; p.vy *= .992;
+      p.life -= p.decay * dt / 16 * 1.3;
+      if (p.life <= 0) { parts.splice(i, 1); continue; }
+      ctx.globalAlpha = Math.max(0, p.life);
+      ctx.fillStyle = p.color;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.size * (0.4 + p.life), 0, 7); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+
+    if (!reduced) requestAnimationFrame(frame);
+  }
+  if (reduced) frame(0); else requestAnimationFrame(frame);
+  // resize сбрасывает холст — при «уменьшенном движении» перерисовываем статичную картинку
+  addEventListener('resize', () => { if (reduced) frame(0); });
+})();
+
+/* ---------- навигация ---------- */
+const PAGES = ['gate', 'castle', 'letter', 'windows', 'catch', 'giftPage'];
+const pageEl = id => document.getElementById(id);
+function showPage(id) {
+  PAGES.forEach(p => { pageEl(p).hidden = (p !== id); });
+  if (id !== 'catch') stopCatch();
+  if (id === 'catch') startCatch();
+  if (id === 'giftPage') { window.__boom(2); arp([523.25, 659.25, 783.99, 1046.5], .1, .85, .12); }
+  const h = $('h1', pageEl(id));
+  if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+  scrollTo(0, 0);
+}
+
+/* ---------- 1. имя ---------- */
+const gate = pageEl('gate'), field = $('#guest'), hint = $('#hint'), form = $('#nameForm');
+$('#gate h1').innerHTML = CONFIG.gateTitle;
+$('label[for=guest]').textContent = CONFIG.gateLabel;
+form.querySelector('button[type=submit]').textContent = CONFIG.gateBtn;
+field.addEventListener('input', () => { hint.textContent = ''; });
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const v = norm(field.value);
+  if (!v) { hint.textContent = 'Сначала напиши имя ✨'; return; }
+  if (needName && !accepted.includes(v)) {
+    hint.textContent = CONFIG.gateWrong; field.select(); return;
+  }
+  arp([523.25, 659.25, 783.99, 1046.5], .09, .8, .13);
+  showPage('castle');
+});
+$('#hintBtn').onclick = () => { hint.textContent = CONFIG.gateTip; chime(587.33, .5, .11); };
+$('#castleBack').onclick = () => { showPage('gate'); };
+
+/* ---------- 2. дверь терема ---------- */
+const gateScene = $('#gateScene');
+let gateOpening = false;
+function openGate() {
+  if (gateOpening) return;
+  gateOpening = true;
+  gateScene.classList.add('open');
+  arp([392, 523.25, 659.25, 783.99, 1046.5], .11, .95, .15);
+  window.__shot();
+  setTimeout(() => { gateOpening = false; gateScene.classList.remove('open'); showPage('letter'); }, reduced ? 150 : 1250);
+}
+$('#gateBtn').onclick = openGate;
+
+/* ---------- 3. письмо ---------- */
+const envelope = $('#envelope'), letterCard = $('#letterCard');
+$('#letterHeading').textContent = CONFIG.letterHeading;
+$('#letterTitle').textContent = CONFIG.letterTitle;
+$('#letterBody').innerHTML = CONFIG.letter.map(p => `<p>${p}</p>`).join('');
+$('#letterSign').innerHTML = CONFIG.letterSign + '<br><span aria-hidden="true">✦</span>';
+envelope.onclick = () => {
+  if (envelope.getAttribute('aria-expanded') === 'true') return;
+  envelope.setAttribute('aria-expanded', 'true');
+  envelope.disabled = true;
+  arp([659.25, 783.99, 1046.5, 1318.5], .1, .85, .14);
+  window.__shot();
+  setTimeout(() => {
+    $('#envWrap').hidden = true;
+    letterCard.hidden = false;
+    letterCard.scrollIntoView({ block: 'start', behavior: reduced ? 'auto' : 'smooth' });
+  }, reduced ? 100 : 900);
+};
+$('#toWindows').onclick = () => { chime(659.25, .55, .13); showPage('windows'); };
+
+/* ---------- 4. окна терема ---------- */
+const winScene = $('#winScene'), winNote = $('#winNote'), winDone = $('#winDone');
+$('#winHeading').textContent = CONFIG.winHeading;
+$('#winIntro').textContent = CONFIG.winIntro;
+$('#winDoneText').textContent = CONFIG.winDone;
+winNote.textContent = CONFIG.winNoteStart;
+const winBtns = $$('.win', winScene);
+const lit = new Set();
+const NOTES = [523, 587, 659, 784, 880, 1046];
+function updateWinCount() {
+  $('#winCount').textContent = `зажги ${lit.size} из ${winBtns.length} окон`;
+}
+function resetWindows() {
+  lit.clear();
+  winBtns.forEach((b, i) => {
+    b.classList.remove('lit');
+    b.setAttribute('aria-pressed', 'false');
+    b.setAttribute('aria-label', `Окно ${i + 1}`);
+  });
+  winScene.classList.remove('all-lit');
+  winDone.hidden = true;
+  winNote.textContent = CONFIG.winNoteStart;
+  $('#garland').style.stroke = '#3d548a';
+  $('#garland').style.filter = '';
+  updateWinCount();
+}
+winBtns.forEach((b, i) => {
+  b.setAttribute('aria-pressed', 'false');
+  b.onclick = () => {
+    if (lit.has(i)) return;
+    lit.add(i);
+    b.classList.add('lit');
+    b.setAttribute('aria-pressed', 'true');
+    b.setAttribute('aria-label', `Окно ${i + 1}, горит`);
+    winNote.textContent = CONFIG.thoughts[i] || '';
+    winNote.classList.remove('pop'); void winNote.offsetWidth; winNote.classList.add('pop');
+    chime(NOTES[i % NOTES.length], .9, .15);
+    window.__shot();
+    updateWinCount();
+    if (lit.size === winBtns.length && winDone.hidden) {
+      winScene.classList.add('all-lit');
+      const g = $('#garland');
+      g.style.stroke = '#ffd479'; g.style.filter = 'drop-shadow(0 0 5px #ffc45a)';
+      winDone.hidden = false;
+      arp([523.25, 659.25, 783.99, 1046.5, 1318.5], .1, 1, .13);
+      window.__boom(3);
+      setTimeout(() => winDone.scrollIntoView({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' }), 150);
+    }
+  };
+});
+resetWindows();
+$('#winReset').onclick = () => { resetWindows(); chime(392, .5, .1); };
+$('#winBack').onclick = () => showPage('letter');
+$('#toCatch').onclick = () => { chime(659.25, .55, .13); showPage('catch'); };
+
+/* ---------- 5. мини-игра: поймай снежинки ---------- */
+const catchPage = pageEl('catch'), game = $('#game'), slots = $('#slots');
+$('#catchHeading').textContent = CONFIG.catchHeading;
+$('#catchIntro').textContent = CONFIG.catchIntro;
+$('#skipCatch').textContent = CONFIG.skipCatch;
+const TOKENS = CONFIG.phrase.trim().split(/\s+/);
+const cs = { running: false, caught: 0, flakes: [], raf: 0, last: 0, done: false };
+
+TOKENS.forEach(() => {
+  const s = document.createElement('span');
+  s.className = 'slot'; s.textContent = '·'; slots.append(s);
+});
+function resetGame() {
+  stopCatch();
+  game.innerHTML = '';
+  cs.caught = 0; cs.done = false; cs.last = 0; cs.flakes = [];
+  $$('.slot', slots).forEach((s, i) => { s.textContent = '·'; s.classList.remove('filled'); s.dataset.i = i; });
+  $('#gameDone').hidden = true;
+  updateCatchCount();
+}
+function updateCatchCount() {
+  $('#catchCount').textContent = `поймано ${cs.caught} из ${TOKENS.length}`;
+}
+function spawnFlake(el, initial) {
+  const f = {
+    el, alive: true,
+    x: .1 + Math.random() * .8,
+    y: initial ? 20 + Math.random() * Math.max(60, game.clientHeight - 90) : -34,
+    vy: 46 + Math.random() * 70,
+    sway: .5 + Math.random() * .9,
+    phase: Math.random() * 6.28,
+    rot: (Math.random() - .5) * 30,
+    size: 22 + Math.floor(Math.random() * 18)
+  };
+  el.style.fontSize = f.size + 'px';
+  el.style.left = (f.x * 100) + '%';
+  el.style.top = f.y + 'px';
+  el.onclick = () => catchFlake(f);
+  cs.flakes.push(f);
+  return f;
+}
+function catchFlake(f) {
+  if (!f.alive || cs.done) return;
+  f.alive = false;
+  f.el.classList.add('caught');
+  cs.caught++;
+  updateCatchCount();
+  const slot = slots.children[cs.caught - 1];
+  if (slot) { slot.textContent = TOKENS[cs.caught - 1]; slot.classList.add('filled'); }
+  chime(660 + cs.caught * 70, .5, .14);
+  window.__shot();
+  if (cs.caught >= TOKENS.length) { finishCatch(); return; }
+  setTimeout(() => {
+    if (cs.done) return;
+    f.x = .1 + Math.random() * .8; f.y = -34; f.vy = 46 + Math.random() * 70; f.alive = true;
+    f.phase = Math.random() * 6.28;
+    f.el.classList.remove('caught');
+  }, 420);
+}
+function finishCatch() {
+  cs.done = true; cs.running = false;
+  game.style.opacity = '.35';
+  $$('.flake', game).forEach(el => el.remove());
+  $('#gamePhrase').textContent = CONFIG.phrase;
+  $('#gameDone').hidden = false;
+  window.__boom(4);
+  arp([783.99, 987.77, 1174.66, 1567.98], .1, .9, .12);
+  setTimeout(() => $('#gameDone').scrollIntoView({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' }), 120);
+}
+function tick(ts) {
+  if (!cs.running) return;
+  const dt = Math.min(48, ts - (cs.last || ts)); cs.last = ts;
+  const H = game.clientHeight;
+  for (const f of cs.flakes) {
+    if (!f.alive) continue;
+    f.y += f.vy * dt / 1000;
+    f.phase += dt * .001;
+    if (f.y > H + 34) { f.y = -34; f.x = .1 + Math.random() * .8; f.vy = 46 + Math.random() * 70; }
+    const px = Math.min(.94, Math.max(.06, f.x + Math.sin(f.phase * 1.2) * .04 * f.sway));
+    f.el.style.left = (px * 100) + '%';
+    f.el.style.top = f.y + 'px';
+    f.el.style.transform = `translate(-50%,-50%) rotate(${Math.sin(f.phase) * f.rot}deg)`;
+  }
+  cs.raf = requestAnimationFrame(tick);
+}
+function startCatch() {
+  if (cs.running || cs.done) return;
+  if (!cs.flakes.length) {
+    for (let i = 0; i < TOKENS.length; i++) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'flake'; b.textContent = '❄';
+      b.setAttribute('aria-label', 'Поймать снежинку');
+      game.append(b);
+      spawnFlake(b, true);
+    }
+  }
+  cs.running = true; cs.last = 0;
+  updateCatchCount();
+  cs.raf = requestAnimationFrame(tick);
+}
+function stopCatch() { cs.running = false; lastTickReset(); }
+function lastTickReset() { cs.last = 0; }
+$('#skipCatch').onclick = () => {
+  if (cs.done) return;
+  $$('.slot', slots).forEach((s, i) => { s.textContent = TOKENS[i]; s.classList.add('filled'); });
+  cs.caught = TOKENS.length; updateCatchCount(); finishCatch();
+};
+$('#catchBack').onclick = () => showPage('windows');
+$('#toGift').onclick = () => { arp([783.99, 1046.5], .1, .75, .14); showPage('giftPage'); };
+
+/* ---------- 6. финал ---------- */
+$('#giftHeading').textContent = CONFIG.giftHeading;
+$('#giftText').textContent = CONFIG.giftText;
+$('#finalNote').textContent = CONFIG.finalNote;
+$('#giftFallbackText').textContent = CONFIG.giftFallbackText;
+const viewer = $('#viewer');
+(function initPhotos() {
+  const gallery = $('#gallery'), fallback = $('#giftFallback');
+  const list = (CONFIG.photos || []).filter(p => p && p.src);
+  if (!list.length) return;                       // нет фото — остаётся снежинка
+  let failed = 0;
+  gallery.hidden = false;
+  fallback.hidden = true;
+  list.forEach(p => {
+    const fig = document.createElement('figure');
+    fig.className = 'polaroid';
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'zoom';
+    btn.setAttribute('aria-label', 'Увеличить фото');
+    const img = document.createElement('img');
+    img.alt = p.caption || 'Фото'; img.loading = 'lazy';
+    const badge = document.createElement('span'); badge.textContent = '+ увеличить';
+    btn.append(img, badge);
+    const cap = document.createElement('figcaption'); cap.textContent = p.caption || '';
+    fig.append(btn, cap);
+    btn.onclick = () => {
+      $('#viewerImg').src = img.src;
+      $('#viewerImg').alt = img.alt;
+      viewer.showModal();
+    };
+    img.onerror = () => {
+      fig.remove();
+      if (++failed === list.length) { gallery.hidden = true; fallback.hidden = false; }
+    };
+    img.src = p.src;
+    gallery.append(fig);
+  });
+})();
+$('#closeViewer').onclick = () => viewer.close();
+viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
+$('#salute').onclick = () => { window.__boom(6); arp([880, 1108.73, 1318.51, 1760], .07, .6, .1); };
+$('#giftBack').onclick = () => showPage('windows');
+$('#restart').onclick = () => location.reload();
+
+/* ---------- старт ---------- */
+showPage('gate');
 </script>
 </body>
 </html>
