@@ -654,34 +654,96 @@ const accepted = [CONFIG.name, ...(CONFIG.nameAlt || [])].map(norm).filter(Boole
 const needName = accepted.length > 0;
 
 /* ---------- звук: музыкальная шкатулка (Web Audio) ---------- */
-let ac = null, soundOn = true;
+let ac = null, master = null, soundOn = true, silentKick = null, silenceWav = null;
+
+/* iPhone/iPad: по умолчанию Web Audio идёт по «тихому» каналу и не слышен, если включён бесшумный режим.
+   Тип 'playback' переводит звук на медиа-канал — тогда открытка слышна даже с переключателем «без звука». */
+function usePlaybackSession() {
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+}
+function isIOS() {
+  return /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+}
 function ensureAudio() {
   if (!soundOn) return null;
+  usePlaybackSession();
   try {
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return null;
     if (!ac) ac = new AC();
-    if (ac.state === 'suspended') ac.resume();
+    if (ac.state !== 'running') {
+      const p = ac.resume();
+      if (p && p.catch) p.catch(() => {});
+    }
     return ac;
   } catch (e) { return null; }
 }
+/* Запасной путь для старых iOS (до 16.4), где ещё нет navigator.audioSession:
+   беззвучный HTML-звук «переключает» Web Audio на медиа-канал, и он тоже слышен в бесшумном режиме. */
+function silentWavDataUrl() {
+  if (silenceWav) return silenceWav;
+  const sr = 8000, n = 4000, buf = new ArrayBuffer(44 + n), v = new DataView(buf);
+  const put = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+  put(0, 'RIFF'); v.setUint32(4, 36 + n, true); put(8, 'WAVE'); put(12, 'fmt ');
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, sr, true); v.setUint32(28, sr, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true);
+  put(36, 'data'); v.setUint32(40, n, true);
+  for (let i = 0; i < n; i++) v.setUint8(44 + i, 128);
+  let bin = ''; const u8 = new Uint8Array(buf);
+  for (let i = 0; i < u8.length; i++) bin += String.fromCharCode(u8[i]);
+  silenceWav = 'data:audio/wav;base64,' + btoa(bin);
+  return silenceWav;
+}
+function kickSilentAudio() {
+  if (navigator.audioSession || !isIOS()) return; // современные iOS умеют сами через audioSession
+  try {
+    if (!silentKick) {
+      silentKick = new Audio(silentWavDataUrl());
+      silentKick.loop = true; silentKick.preload = 'auto'; silentKick.setAttribute('playsinline', '');
+    }
+    if (silentKick.paused) { const p = silentKick.play(); if (p && p.catch) p.catch(() => {}); }
+  } catch (e) {}
+}
 /* Разблокируем звук на первом же клике/касании/клавише — тогда работают ВСЕ звуки, а не только салют.
-   Тихий пустой буфер внутри жеста «прогревает» звук и на iPhone/iPad (iOS любит молчать до первого start). */
+   Слушаем и touchstart, и touchend/click: разные мобильные браузеры засчитывают разные события. */
 function warmAudio() {
+  if (!soundOn) return;
+  usePlaybackSession();
+  kickSilentAudio();
   const a = ensureAudio(); if (!a) return;
   try {
-    if (a.state === 'suspended') a.resume();
-    if (!a.__warmed) {
-      a.__warmed = true;
+    if (a.state !== 'running' || !a.__warmed) {
       const b = a.createBuffer(1, 1, 22050), s = a.createBufferSource();
       s.buffer = b; s.connect(a.destination); s.start(0);
     }
+    if (a.state === 'running') a.__warmed = true;
   } catch (e) {}
 }
-addEventListener('pointerdown', warmAudio, true);
-addEventListener('touchstart', warmAudio, { capture: true, passive: true });
-addEventListener('keydown', warmAudio, true);
+for (const ev of ['pointerdown', 'pointerup', 'touchstart', 'touchend', 'click', 'keydown']) {
+  addEventListener(ev, warmAudio, { capture: true, passive: ev !== 'keydown' });
+}
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && soundOn) {
+    usePlaybackSession();
+    if (ac && ac.state !== 'running') { const p = ac.resume(); if (p && p.catch) p.catch(() => {}); }
+  }
+});
 
+/* Общий выход: усиление + компрессор. На динамике телефона звук заметно громче и звонче,
+   а наложения аккордов не «царапают» и не перегружают динамик. */
+function outNode(a) {
+  if (!master) {
+    master = a.createGain();
+    master.gain.value = 1.35;
+    try {
+      const c = a.createDynamicsCompressor();
+      c.threshold.value = -16; c.knee.value = 16; c.ratio.value = 6;
+      c.attack.value = .003; c.release.value = .18;
+      master.connect(c); c.connect(a.destination);
+    } catch (e) { master.connect(a.destination); }
+  }
+  return master;
+}
 function note(freq, delay = 0, dur = .7, vol = .16, type = 'sine') {
   if (!soundOn) return;
   const a = ensureAudio(); if (!a) return;
@@ -693,7 +755,7 @@ function note(freq, delay = 0, dur = .7, vol = .16, type = 'sine') {
     g.gain.exponentialRampToValueAtTime(vol, t + .015);
     g.gain.exponentialRampToValueAtTime(vol * .35, t + Math.min(.2, dur * .45));
     g.gain.exponentialRampToValueAtTime(.0001, t + dur);
-    o.connect(g).connect(a.destination);
+    o.connect(g).connect(outNode(a));
     o.start(t); o.stop(t + dur + .06);
   } catch (e) {}
 }
