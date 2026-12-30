@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09152d">
+<title>Зимняя сказка для Виктории</title>
+<style>
+  :root { --gold:#ffe7a0; --ice:#dff5ff; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; min-height:100%; }
+  body {
+    min-height:100vh; overflow-x:hidden; color:#f8fbff;
+    font-family: Georgia, "Times New Roman", serif;
+    background:
+      radial-gradient(ellipse at 50% 70%, rgba(65,118,173,.25), transparent 55%),
+      linear-gradient(180deg,#071126 0%,#10284a 55%,#1d4261 100%);
+  }
+  .sky-glow {
+    position:fixed; inset:0; pointer-events:none;
+    background:radial-gradient(ellipse at 50% 45%,rgba(154,204,255,.13),transparent 48%);
+  }
+  .moon {
+    position:absolute; width:76px;height:76px;border-radius:50%;
+    top:9%;right:14%;background:#fff6d8;
+    box-shadow:0 0 25px 8px rgba(255,244,204,.25),0 0 90px 25px rgba(255,244,204,.12);
+  }
+  .moon:after { content:"";position:absolute;inset:-9px;border-radius:50%;border:1px solid rgba(255,245,210,.25); }
+  #snow { position:fixed;inset:0;pointer-events:none;z-index:5; }
+  .flake { position:absolute;top:-20px;color:#fff;opacity:.85;text-shadow:0 0 8px #fff;animation:fall linear infinite; }
+  @keyframes fall { to { transform:translate3d(var(--drift),110vh,0) rotate(360deg); } }
+  .stars { position:absolute;inset:0;pointer-events:none; }
+  .star { position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;box-shadow:0 0 8px 2px #d8efff;animation:twinkle 2.5s ease-in-out infinite alternate; }
+  @keyframes twinkle { from{opacity:.25;transform:scale(.7)}to{opacity:1;transform:scale(1.7)} }
+  main { position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column;align-items:center;text-align:center;padding:8vh 20px 50px; }
+  .eyebrow { color:#c8e8ff;letter-spacing:.28em;text-transform:uppercase;font:11px/1.5 Arial,sans-serif;opacity:.85; }
+  h1 { margin:12px 0 8px;font-size:clamp(2.7rem,8vw,5.6rem);font-weight:normal;letter-spacing:.03em;color:#fff4d1;text-shadow:0 0 12px #fff,0 0 32px #9bd6ff,0 0 65px #75b9ff;animation:glow 3s ease-in-out infinite alternate; }
+  @keyframes glow { to { text-shadow:0 0 18px #fff,0 0 45px #a5dcff,0 0 85px #7bbdff; } }
+  .subtitle {font-size:clamp(1rem,2.5vw,1.25rem);color:#d8eaff;margin:0 0 20px;font-style:italic;}
+  .castle-wrap {width:min(720px,94vw);height:clamp(170px,30vw,260px);position:relative;margin:0 auto -4px;filter:drop-shadow(0 10px 24px rgba(0,0,0,.2));}
+  .castle {width:100%;height:100%;overflow:visible}
+  .castle-light {animation:window 2.6s ease-in-out infinite alternate}
+  @keyframes window {from{opacity:.55}to{opacity:1;filter:drop-shadow(0 0 7px #ffe9a8)}}
+  .hills {position:absolute;bottom:-1px;left:-15vw;width:130vw;height:115px;background:linear-gradient(#f4fbff,#c9e5f5);border-radius:50% 50% 0 0/50% 50% 0 0;z-index:-1;box-shadow:0 -8px 30px rgba(213,239,255,.12)}
+  .prompt {font:13px Arial,sans-serif;letter-spacing:.08em;color:#d9edff;margin:8px 0 18px}
+  .envelope-button {position:relative;z-index:10;display:block;border:0;background:transparent;color:inherit;cursor:pointer;padding:0;perspective:1000px;outline-offset:12px;touch-action:manipulation;}
+  .envelope {position:relative;pointer-events:none;width:min(330px,78vw);height:205px;filter:drop-shadow(0 18px 24px rgba(0,0,0,.32));transition:transform .35s ease;}
+  .envelope-button:hover .envelope {transform:translateY(-7px) scale(1.025)}
+  .env-back {position:absolute;inset:0;background:linear-gradient(145deg,#eaf7ff,#b9d9ef);border-radius:9px;}
+  .letter-peek {position:absolute;left:8%;width:84%;height:88%;bottom:8%;background:#fffaf0;color:#43546a;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:1.35rem;font-style:italic;transition:transform .8s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 0 1px rgba(110,145,170,.15)}
+  .env-front {position:absolute;inset:0;background:linear-gradient(145deg,#d9effc,#9fc8e3);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);border-radius:9px;}
+  .env-flap {position:absolute;inset:0;background:linear-gradient(145deg,#f6fcff,#c3e1f2);clip-path:polygon(0 0,100% 0,50% 60%);transform-origin:top;transition:transform .8s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 3px 3px rgba(50,90,120,.12));}
+  .seal {position:absolute;left:50%;top:55%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff0bd,#d7a94e 75%);color:#fff;font-size:20px;box-shadow:0 3px 12px #799db4;transition:opacity .3s}
+  .envelope.open .env-flap {transform:rotateX(180deg);z-index:0}
+  .envelope.open .letter-peek {transform:translateY(-105px);transition-delay:.25s}
+  .envelope.open .seal {opacity:0}
+  .letter-panel {display:none;width:min(620px,92vw);margin:18px auto 0;padding:clamp(24px,5vw,42px);background:linear-gradient(145deg,rgba(255,252,242,.97),rgba(224,241,250,.97));color:#34475c;border:1px solid rgba(255,255,255,.8);border-radius:14px;box-shadow:0 18px 60px rgba(0,0,0,.28);text-align:left;animation:appear .8s ease both;}
+  .letter-panel.show {display:block}
+  @keyframes appear {from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+  .letter-panel h2{text-align:center;color:#426b8d;font-size:1.8rem;font-weight:normal;margin:0 0 20px}
+  .letter-panel p{font-size:1.08rem;line-height:1.75;margin:0 0 14px}
+  .signature{text-align:right;font-style:italic;color:#537b9a;margin-top:22px!important}
+  .tiny-note{font:11px Arial,sans-serif;color:#c5def2;margin-top:28px;opacity:.8}
+  @media(max-width:480px){main{padding-top:7vh}.moon{width:48px;height:48px}.castle-wrap{height:170px}.envelope{height:175px}.letter-peek{font-size:1.1rem}}
+  @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="sky-glow"></div><div class="moon"></div><div class="stars" id="stars"></div><div id="snow" aria-hidden="true"></div>
+<main>
+  <div class="eyebrow">маленькое зимнее чудо</div>
+  <h1>Для Виктории</h1>
+  <p class="subtitle">Пусть в эту ночь случится немного волшебства…</p>
+
+  <div class="castle-wrap" aria-hidden="true">
+    <svg class="castle" viewBox="0 0 720 270" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="stone" x2="0" y2="1"><stop stop-color="#b9d8ec"/><stop offset="1" stop-color="#668eae"/></linearGradient>
+        <linearGradient id="snowcap" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#d9effb"/></linearGradient>
+      </defs>
+      <!-- distant snowy mountains -->
+      <path d="M0 235L115 125 190 205 300 92 430 220 535 115 720 240Z" fill="#9fc5df" opacity=".38"/>
+      <path d="M75 166l40-41 27 31 16-8 32 57H75zM260 132l40-40 44 49 18-7 38 86H260zM500 155l35-40 40 48 18-8 44 65H500z" fill="#eef9ff" opacity=".9"/>
+      <!-- castle towers -->
+      <g fill="url(#stone)" stroke="#dff1fb" stroke-width="2">
+        <rect x="135" y="130" width="95" height="112" rx="3"/><rect x="250" y="93" width="220" height="149" rx="3"/><rect x="490" y="130" width="95" height="112" rx="3"/>
+        <rect x="105" y="155" width="43" height="87"/><rect x="572" y="155" width="43" height="87"/>
+      </g>
+      <g fill="#eaf7ff" stroke="#fff" stroke-width="2">
+        <path d="M125 132L182 55 239 132Z"/><path d="M238 95L360 12 482 95Z"/><path d="M480 132L537 55 594 132Z"/>
+        <path d="M97 157L126 112 155 157Z"/><path d="M565 157L594 112 623 157Z"/>
+      </g>
+      <g fill="#d6ebf7"><path d="M125 132q57-13 114 0v9q-57-10-114 0zM238 95q122-19 244 0v11q-122-14-244 0zM480 132q57-13 114 0v9q-57-10-114 0z"/></g>
+      <!-- windows -->
+      <g class="castle-light" fill="#ffe6a0" stroke="#fff3cf" stroke-width="2">
+        <path d="M166 168a13 13 0 0 1 26 0v30h-26z"/><path d="M528 168a13 13 0 0 1 26 0v30h-26z"/>
+        <path d="M286 132a12 12 0 0 1 24 0v28h-24z"/><path d="M348 116a12 12 0 0 1 24 0v28h-24z"/><path d="M410 132a12 12 0 0 1 24 0v28h-24z"/>
+      </g>
+      <path d="M330 242v-48a30 30 0 0 1 60 0v48" fill="#294968" stroke="#d8efff" stroke-width="3"/>
+      <path d="M90 242h540" stroke="#f4fbff" stroke-width="8" stroke-linecap="round"/>
+      <g fill="#fff"><circle cx="120" cy="228" r="4"/><circle cx="220" cy="235" r="3"/><circle cx="490" cy="231" r="4"/><circle cx="610" cy="226" r="3"/></g>
+    </svg>
+    <div class="hills"></div>
+  </div>
+
+  <p class="prompt">Нажми на конверт, чтобы открыть послание</p>
+  <button type="button" class="envelope-button" id="openBtn" aria-label="Открыть новогоднее письмо">
+    <div class="envelope" id="envelope">
+      <div class="env-back"></div>
+      <div class="letter-peek">Секретное послание ✨</div>
+      <div class="env-front"></div>
+      <div class="env-flap"></div>
+      <div class="seal">♥</div>
+    </div>
+  </button>
+
+  <section class="letter-panel" id="letter" aria-live="polite">
+    <h2>Дорогая Виктория! ❄️</h2>
+    <p>Пусть эта зимняя сказка принесёт тебе столько счастья, сколько снежинок падает с зимнего неба.</p>
+    <p>Пусть каждый день нового года будет наполнен теплом, искренними улыбками, приятными неожиданностями и исполнением самых заветных желаний.</p>
+    <p>Пусть рядом всегда будут люди, которые ценят тебя, а в сердце живёт настоящее волшебство.</p>
+    <p>Желаю тебе чудес, вдохновения и множества моментов, которые захочется сохранить в памяти.</p>
+    <p class="signature">С Новым годом! ❤️<br><br>С теплом и любовью,<br><strong>Максим</strong></p>
+  </section>
+  <div class="tiny-note">Сделано с теплом и капелькой зимнего волшебства</div>
+</main>
+<script>
+  // Небольшие звёзды на небе
+  const stars = document.getElementById('stars');
+  for (let i=0;i<75;i++) {
+    const s=document.createElement('i'); s.className='star';
+    s.style.left=Math.random()*100+'%'; s.style.top=Math.random()*72+'%';
+    s.style.animationDelay=(Math.random()*3)+'s'; s.style.animationDuration=(1.5+Math.random()*3)+'s';
+    stars.appendChild(s);
+  }
+  // Падающий снег
+  const snow=document.getElementById('snow');
+  for (let i=0;i<95;i++) {
+    const f=document.createElement('span'); f.className='flake'; f.textContent=Math.random()>.65?'✦':'•';
+    f.style.left=Math.random()*100+'%'; f.style.fontSize=(5+Math.random()*10)+'px';
+    f.style.animationDuration=(7+Math.random()*13)+'s'; f.style.animationDelay=(-Math.random()*20)+'s';
+    f.style.setProperty('--drift',(Math.random()*100-50)+'px'); snow.appendChild(f);
+  }
+  const button=document.getElementById('openBtn');
+  const env=document.getElementById('envelope');
+  const letter=document.getElementById('letter');
+  button.addEventListener('click', function () {
+    const isOpen = !letter.classList.contains('show');
+    env.classList.toggle('open', isOpen);
+    letter.classList.toggle('show', isOpen);
+    button.setAttribute('aria-label', isOpen ? 'Закрыть новогоднее письмо' : 'Открыть новогоднее письмо');
+    if (isOpen) {
+      window.setTimeout(function () {
+        letter.scrollIntoView({behavior:'smooth', block:'nearest'});
+      }, 250);
+    }
+  });
+</script>
+</body>
+</html>
